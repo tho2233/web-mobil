@@ -1,0 +1,4855 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>THOHA AUTOMOTIVE</title>
+
+<meta name="description"
+content="THOHA Automotive — Automotive and Motorsport Database">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap');
+
+:root{
+    --bg:#06070a;
+    --bg2:#0b0d12;
+    --card:#10131a;
+    --card2:#151922;
+    --text:#f5f7fb;
+    --muted:#8c94a5;
+    --line:rgba(255,255,255,.08);
+
+    --red:#e10600;
+    --red2:#ff3b30;
+    --blue:#3b82f6;
+    --green:#22c55e;
+    --yellow:#facc15;
+    --cyan:#06b6d4;
+
+    --shadow:0 25px 70px rgba(0,0,0,.4);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(225,6,0,.07),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 50%,
+            rgba(59,130,246,.05),
+            transparent 30%
+        ),
+        var(--bg);
+
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+
+button,
+input,
+select{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#050609;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#272c37;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:var(--red);
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:76px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 5%;
+
+    background:rgba(6,7,10,.72);
+    backdrop-filter:blur(22px);
+
+    border-bottom:1px solid var(--line);
+
+    z-index:9999;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    font-family:'Orbitron',sans-serif;
+    font-weight:800;
+    letter-spacing:1px;
+    font-size:14px;
+}
+
+.logo-box{
+    width:39px;
+    height:39px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--red),
+            #700000
+        );
+
+    box-shadow:
+        0 0 25px rgba(225,6,0,.3);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.nav-links button{
+    border:0;
+    background:transparent;
+
+    color:#929aaa;
+
+    padding:10px 13px;
+
+    border-radius:9px;
+
+    font-weight:600;
+    font-size:13px;
+
+    transition:.25s;
+}
+
+.nav-links button:hover,
+.nav-links button.active{
+    color:#fff;
+    background:rgba(255,255,255,.07);
+}
+
+.nav-links button.active{
+    box-shadow:
+        inset 0 -2px var(--red);
+}
+
+.menu-button{
+    display:none;
+
+    border:0;
+    background:none;
+
+    color:white;
+
+    font-size:25px;
+}
+
+
+/* =========================================================
+   PAGE SYSTEM
+========================================================= */
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding-top:76px;
+}
+
+.page.active{
+    display:block;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    position:relative;
+
+    min-height:
+        calc(100vh - 76px);
+
+    display:flex;
+    align-items:center;
+
+    overflow:hidden;
+
+    isolation:isolate;
+}
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    z-index:-3;
+
+    background-image:
+
+        linear-gradient(
+            90deg,
+            rgba(3,4,7,.97) 0%,
+            rgba(3,4,7,.88) 28%,
+            rgba(3,4,7,.52) 58%,
+            rgba(3,4,7,.78) 100%
+        ),
+
+        url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=2200&q=90");
+
+    background-size:cover;
+
+    background-position:center;
+}
+
+.hero::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    z-index:-2;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 60%,
+            var(--bg) 100%
+        );
+}
+
+.hero-grid{
+    position:absolute;
+    inset:0;
+
+    z-index:-1;
+
+    opacity:.09;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.15) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.15) 1px,
+            transparent 1px
+        );
+
+    background-size:70px 70px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent
+        );
+}
+
+.hero-content{
+    width:min(1250px,90%);
+    margin:auto;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+
+    padding:8px 13px;
+
+    border-radius:30px;
+
+    border:1px solid
+        rgba(225,6,0,.4);
+
+    background:
+        rgba(225,6,0,.08);
+
+    color:#ff706a;
+
+    font-size:10px;
+
+    font-weight:800;
+
+    letter-spacing:2px;
+}
+
+.eyebrow i{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#ff3028;
+
+    box-shadow:
+        0 0 15px #ff3028;
+}
+
+.hero h1{
+    margin-top:24px;
+
+    max-width:900px;
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:
+        clamp(
+            42px,
+            7vw,
+            88px
+        );
+
+    line-height:.98;
+
+    letter-spacing:-3px;
+}
+
+.hero h1 span{
+    color:var(--red);
+
+    text-shadow:
+        0 0 45px
+        rgba(225,6,0,.25);
+}
+
+.hero p{
+    max-width:680px;
+
+    margin-top:27px;
+
+    color:#aab1c0;
+
+    font-size:16px;
+
+    line-height:1.8;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+
+    margin-top:32px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 20px;
+
+    border-radius:11px;
+
+    border:0;
+
+    font-weight:800;
+
+    transition:.25s;
+}
+
+.btn-red{
+    color:white;
+
+    background:var(--red);
+
+    box-shadow:
+        0 12px 35px
+        rgba(225,6,0,.25);
+}
+
+.btn-red:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 17px 45px
+        rgba(225,6,0,.4);
+}
+
+.btn-dark{
+    color:white;
+
+    background:
+        rgba(255,255,255,.06);
+
+    border:
+        1px solid var(--line);
+
+    backdrop-filter:blur(12px);
+}
+
+.btn-dark:hover{
+    background:
+        rgba(255,255,255,.1);
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section{
+    width:min(1250px,90%);
+    margin:auto;
+
+    padding:95px 0;
+}
+
+.section-head{
+    display:flex;
+
+    align-items:end;
+
+    justify-content:space-between;
+
+    gap:30px;
+
+    margin-bottom:35px;
+}
+
+.section-title{
+    font-family:'Orbitron',sans-serif;
+
+    font-size:
+        clamp(26px,4vw,42px);
+}
+
+.section-description{
+    max-width:700px;
+
+    margin-top:10px;
+
+    color:var(--muted);
+
+    line-height:1.7;
+}
+
+.gradient-line{
+    height:1px;
+
+    flex:1;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--red),
+            transparent
+        );
+
+    opacity:.4;
+}
+
+
+/* =========================================================
+   HOME STATS
+========================================================= */
+
+.stats{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+}
+
+.stat{
+    padding:25px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.02)
+        );
+
+    backdrop-filter:blur(15px);
+}
+
+.stat-number{
+    font-family:'Orbitron',sans-serif;
+
+    font-size:31px;
+
+    font-weight:800;
+}
+
+.stat-label{
+    color:var(--muted);
+
+    margin-top:7px;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   HOME FEATURE CARDS
+========================================================= */
+
+.feature-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:18px;
+}
+
+.feature{
+    min-height:200px;
+
+    padding:28px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-6px);
+
+    border-color:
+        rgba(225,6,0,.4);
+
+    box-shadow:var(--shadow);
+}
+
+.feature-icon{
+    font-size:30px;
+
+    margin-bottom:23px;
+}
+
+.feature h3{
+    font-size:20px;
+}
+
+.feature p{
+    color:var(--muted);
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    margin-top:8px;
+}
+
+.feature::after{
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    right:-80px;
+    bottom:-80px;
+
+    border-radius:50%;
+
+    background:
+        var(--red);
+
+    filter:blur(60px);
+
+    opacity:.1;
+}
+
+
+/* =========================================================
+   AUTOMOTIVE DATABASE
+========================================================= */
+
+.database-page{
+    width:min(1300px,92%);
+
+    margin:auto;
+
+    padding:
+        85px 0 110px;
+}
+
+.database-header{
+    margin-bottom:35px;
+}
+
+.database-header h1{
+    margin-top:20px;
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:
+        clamp(35px,6vw,65px);
+}
+
+.database-header p{
+    margin-top:12px;
+
+    max-width:700px;
+
+    color:var(--muted);
+
+    line-height:1.7;
+}
+
+
+/* =========================================================
+   FILTER PANEL
+========================================================= */
+
+.filter-panel{
+    display:grid;
+
+    grid-template-columns:
+        1.5fr
+        1fr
+        1fr
+        1fr
+        1fr;
+
+    gap:10px;
+
+    padding:13px;
+
+    margin-bottom:28px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:16px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    backdrop-filter:blur(15px);
+}
+
+.search-box{
+    position:relative;
+}
+
+.search-box span{
+    position:absolute;
+
+    left:15px;
+    top:13px;
+
+    color:#707887;
+}
+
+.search-box input{
+    width:100%;
+
+    height:45px;
+
+    padding:
+        0 15px 0 43px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:10px;
+
+    outline:none;
+
+    background:
+        #0e1117;
+
+    color:white;
+}
+
+.filter-panel select{
+    height:45px;
+
+    padding:0 12px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:10px;
+
+    outline:none;
+
+    color:white;
+
+    background:#0e1117;
+}
+
+
+/* =========================================================
+   CAR DATABASE GRID
+========================================================= */
+
+.car-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:17px;
+}
+
+.car-card{
+    position:relative;
+
+    padding:22px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #12151c,
+            #0c0e13
+        );
+
+    overflow:hidden;
+
+    transition:.3s;
+}
+
+.car-card:hover{
+    transform:translateY(-5px);
+
+    border-color:
+        rgba(255,255,255,.18);
+
+    box-shadow:
+        0 20px 55px
+        rgba(0,0,0,.35);
+}
+
+.car-card::after{
+    content:"";
+
+    position:absolute;
+
+    width:110px;
+    height:110px;
+
+    right:-60px;
+    bottom:-60px;
+
+    border-radius:50%;
+
+    background:
+        var(--red);
+
+    filter:blur(50px);
+
+    opacity:.07;
+}
+
+.car-top{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+}
+
+.brand-name{
+    color:#8d95a4;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+}
+
+.type-badge{
+    padding:5px 8px;
+
+    border-radius:6px;
+
+    font-size:9px;
+
+    font-weight:800;
+
+    background:
+        rgba(255,255,255,.06);
+
+    color:#abb2bf;
+}
+
+.car-card h3{
+    margin-top:17px;
+
+    font-size:20px;
+}
+
+.car-model{
+    margin-top:4px;
+
+    color:var(--red);
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+.price{
+    margin-top:18px;
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:20px;
+
+    font-weight:700;
+}
+
+.price-label{
+    margin-top:3px;
+
+    color:#6f7786;
+
+    font-size:10px;
+}
+
+.energy{
+    display:inline-flex;
+
+    margin-top:10px;
+
+    padding:5px 8px;
+
+    border-radius:6px;
+
+    font-size:9px;
+
+    font-weight:800;
+}
+
+.energy.ev{
+    color:#42d6ff;
+    background:rgba(6,182,212,.1);
+}
+
+.energy.hybrid{
+    color:#7df59c;
+    background:rgba(34,197,94,.1);
+}
+
+.energy.petrol{
+    color:#ff9d8f;
+    background:rgba(225,6,0,.1);
+}
+
+.energy.diesel{
+    color:#ffd866;
+    background:rgba(250,204,21,.08);
+}
+
+.car-specs{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:8px;
+
+    margin-top:17px;
+}
+
+.car-spec{
+    padding:10px;
+
+    border-radius:8px;
+
+    background:
+        rgba(255,255,255,.035);
+}
+
+.car-spec small{
+    display:block;
+
+    color:#687080;
+
+    font-size:9px;
+
+    margin-bottom:4px;
+}
+
+.car-spec strong{
+    font-size:11px;
+}
+
+.details-btn{
+    width:100%;
+
+    margin-top:15px;
+
+    padding:11px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:9px;
+
+    color:white;
+
+    background:
+        rgba(255,255,255,.04);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    transition:.2s;
+}
+
+.details-btn:hover{
+    background:var(--red);
+
+    border-color:var(--red);
+}
+
+
+/* =========================================================
+   DATABASE STATUS
+========================================================= */
+
+.database-status{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:22px;
+
+    padding:15px 18px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:12px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    color:var(--muted);
+
+    font-size:11px;
+}
+
+.live-dot{
+    display:inline-block;
+
+    width:7px;
+    height:7px;
+
+    margin-right:6px;
+
+    border-radius:50%;
+
+    background:var(--green);
+
+    box-shadow:
+        0 0 10px var(--green);
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        rgba(0,0,0,.78);
+
+    backdrop-filter:blur(15px);
+
+    z-index:10000;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(750px,100%);
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+    padding:30px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #151922,
+            #0b0d12
+        );
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,.6);
+
+    animation:
+        modalIn .25s ease;
+}
+
+@keyframes modalIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.98);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+
+}
+
+.modal-top{
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:20px;
+}
+
+.modal-close{
+    width:35px;
+    height:35px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:9px;
+
+    color:white;
+
+    background:
+        rgba(255,255,255,.05);
+
+    font-size:18px;
+}
+
+.modal-brand{
+    color:var(--red);
+
+    font-size:11px;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+}
+
+.modal-title{
+    margin-top:7px;
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:28px;
+}
+
+.modal-price{
+    margin-top:22px;
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:25px;
+}
+
+.modal-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:10px;
+
+    margin-top:22px;
+}
+
+.modal-spec{
+    padding:15px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:11px;
+
+    background:
+        rgba(255,255,255,.03);
+}
+
+.modal-spec small{
+    display:block;
+
+    color:#707889;
+
+    font-size:10px;
+
+    margin-bottom:5px;
+}
+
+.modal-spec strong{
+    font-size:13px;
+}
+
+.last-update{
+    margin-top:22px;
+
+    color:#707889;
+
+    font-size:10px;
+}
+
+
+/* =========================================================
+   MOTORSPORT
+========================================================= */
+
+.motorsport{
+    width:min(1250px,90%);
+
+    margin:auto;
+
+    padding:85px 0 110px;
+}
+
+.motorsport-header h1{
+    margin-top:20px;
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:
+        clamp(36px,6vw,65px);
+}
+
+.motorsport-header p{
+    max-width:700px;
+
+    margin-top:12px;
+
+    color:var(--muted);
+
+    line-height:1.7;
+}
+
+.series-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:17px;
+
+    margin-top:40px;
+}
+
+.series-card{
+    padding:25px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.045),
+            rgba(255,255,255,.018)
+        );
+
+    transition:.3s;
+}
+
+.series-card:hover{
+    transform:translateY(-5px);
+
+    border-color:
+        rgba(225,6,0,.35);
+}
+
+.series-card .series-icon{
+    font-size:28px;
+
+    margin-bottom:20px;
+}
+
+.series-card h3{
+    font-family:'Orbitron',sans-serif;
+
+    font-size:17px;
+}
+
+.series-card p{
+    margin-top:10px;
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    line-height:1.7;
+}
+
+.tags{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px;
+
+    margin-top:15px;
+}
+
+.tag{
+    padding:6px 8px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:6px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    color:#9da5b4;
+
+    font-size:9px;
+}
+
+
+/* =========================================================
+   RACING VEHICLES
+========================================================= */
+
+.racing-table{
+    width:100%;
+
+    margin-top:50px;
+
+    overflow:hidden;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:18px;
+
+    background:
+        rgba(255,255,255,.02);
+}
+
+.racing-row{
+    display:grid;
+
+    grid-template-columns:
+        1.4fr
+        1fr
+        1fr
+        1fr
+        1fr;
+
+    padding:17px 20px;
+
+    border-bottom:
+        1px solid var(--line);
+
+    font-size:11px;
+
+    gap:15px;
+}
+
+.racing-row:last-child{
+    border-bottom:0;
+}
+
+.racing-row.header{
+    color:#6f7787;
+
+    font-size:9px;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+
+    background:
+        rgba(255,255,255,.025);
+}
+
+.racing-row div:not(:first-child){
+    color:#aab1bf;
+}
+
+.racing-row strong{
+    color:white;
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about-grid{
+    display:grid;
+
+    grid-template-columns:
+        1.2fr .8fr;
+
+    gap:18px;
+}
+
+.about-box{
+    padding:35px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.05),
+            rgba(255,255,255,.018)
+        );
+}
+
+.about-box h2{
+    font-family:'Orbitron',sans-serif;
+
+    font-size:28px;
+
+    margin-bottom:18px;
+}
+
+.about-box p{
+    color:#9da5b4;
+
+    line-height:1.9;
+
+    font-size:14px;
+}
+
+.info-row{
+    padding:16px 0;
+
+    border-bottom:
+        1px solid var(--line);
+}
+
+.info-row:last-child{
+    border-bottom:0;
+}
+
+.info-row small{
+    color:#687080;
+
+    font-size:9px;
+}
+
+.info-row strong{
+    display:block;
+
+    margin-top:5px;
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    padding:35px 5%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    border-top:
+        1px solid var(--line);
+
+    color:#687080;
+
+    font-size:11px;
+}
+
+footer strong{
+    color:white;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty{
+    grid-column:1/-1;
+
+    padding:70px 20px;
+
+    text-align:center;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:18px;
+
+    color:#707889;
+}
+
+.empty h3{
+    color:white;
+
+    margin-bottom:7px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1000px){
+
+    .filter-panel{
+        grid-template-columns:
+            1fr 1fr 1fr;
+    }
+
+    .car-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .series-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .stats{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .feature-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .nav-links{
+        position:absolute;
+
+        left:0;
+        top:76px;
+
+        width:100%;
+
+        padding:12px;
+
+        display:none;
+
+        flex-direction:column;
+
+        background:
+            rgba(7,8,11,.97);
+
+        border-bottom:
+            1px solid var(--line);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .nav-links button{
+        width:100%;
+
+        text-align:left;
+    }
+
+    .menu-button{
+        display:block;
+    }
+
+    .filter-panel{
+        grid-template-columns:1fr;
+    }
+
+    .car-grid,
+    .series-grid,
+    .feature-grid,
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .racing-row{
+        grid-template-columns:
+            1.4fr 1fr 1fr;
+    }
+
+    .racing-row div:nth-child(4),
+    .racing-row div:nth-child(5){
+        display:none;
+    }
+
+    .section-head{
+        display:block;
+    }
+
+    .gradient-line{
+        display:none;
+    }
+
+    .database-status{
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:8px;
+    }
+
+    footer{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-box">
+            T
+        </div>
+
+        THOHA AUTOMOTIVE
+
+    </div>
+
+
+    <div
+        class="nav-links"
+        id="navLinks"
+    >
+
+        <button
+            class="active"
+            onclick="showPage('home',this)"
+        >
+            Home
+        </button>
+
+        <button
+            onclick="showPage('cars',this)"
+        >
+            Cars
+        </button>
+
+        <button
+            onclick="showPage('motorsport',this)"
+        >
+            Motorsport
+        </button>
+
+        <button
+            onclick="showPage('series',this)"
+        >
+            Racing Series
+        </button>
+
+        <button
+            onclick="showPage('about',this)"
+        >
+            About
+        </button>
+
+    </div>
+
+
+    <button
+        class="menu-button"
+        onclick="toggleMenu()"
+    >
+        ☰
+    </button>
+
+</nav>
+
+
+
+<!-- =========================================================
+     HOME
+========================================================= -->
+
+<main
+    id="home"
+    class="page active"
+>
+
+<section class="hero">
+
+    <div class="hero-grid"></div>
+
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+
+            <i></i>
+
+            AUTOMOTIVE • MOTORSPORT • DATABASE
+
+        </div>
+
+
+        <h1>
+
+            THE WORLD OF
+
+            <span>
+                AUTOMOTIVE
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            Jelajahi dunia otomotif dan motorsport
+            dalam satu platform. Temukan mobil yang
+            tersedia di pasar, spesifikasi, teknologi,
+            harga acuan, hingga mesin-mesin balap
+            paling ekstrem di dunia.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <button
+                class="btn btn-red"
+                onclick="showPage('cars')"
+            >
+                Explore Cars →
+            </button>
+
+
+            <button
+                class="btn btn-dark"
+                onclick="showPage('motorsport')"
+            >
+                Motorsport
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- HOME STATS -->
+
+<section class="section">
+
+    <div class="section-head">
+
+        <div>
+
+            <h2 class="section-title">
+                Automotive Universe
+            </h2>
+
+            <p class="section-description">
+
+                Satu database untuk mobil jalan raya
+                dan kendaraan motorsport.
+
+            </p>
+
+        </div>
+
+        <div class="gradient-line"></div>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <div
+                class="stat-number"
+                id="carCount"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Automotive Models
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-number">
+                12+
+            </div>
+
+            <div class="stat-label">
+                Motorsport Series
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-number">
+                10+
+            </div>
+
+            <div class="stat-label">
+                Automotive Categories
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-number">
+                4
+            </div>
+
+            <div class="stat-label">
+                Powertrain Types
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- HOME FEATURES -->
+
+<section class="section">
+
+    <div class="section-head">
+
+        <div>
+
+            <h2 class="section-title">
+                Explore
+            </h2>
+
+            <p class="section-description">
+                Semua bagian utama website dirancang
+                untuk membuat pencarian informasi lebih mudah.
+            </p>
+
+        </div>
+
+        <div class="gradient-line"></div>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <div
+            class="feature"
+            onclick="showPage('cars')"
+        >
+
+            <div class="feature-icon">
+                🚘
+            </div>
+
+            <h3>
+                Cars Database
+            </h3>
+
+            <p>
+                Mobil yang dipasarkan lengkap dengan
+                harga acuan, mesin, tenaga, transmisi,
+                drivetrain dan teknologi.
+            </p>
+
+        </div>
+
+
+        <div
+            class="feature"
+            onclick="showPage('motorsport')"
+        >
+
+            <div class="feature-icon">
+                🏎️
+            </div>
+
+            <h3>
+                Motorsport
+            </h3>
+
+            <p>
+                F1, WEC, GT3, GT4, Formula E,
+                MotoGP, Rally dan berbagai kategori
+                balap lainnya.
+            </p>
+
+        </div>
+
+
+        <div
+            class="feature"
+            onclick="showPage('series')"
+        >
+
+            <div class="feature-icon">
+                🏁
+            </div>
+
+            <h3>
+                Racing Series
+            </h3>
+
+            <p>
+                Pelajari berbagai ajang balap dan
+                karakteristik kendaraan yang digunakan.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     CARS DATABASE
+========================================================= -->
+
+<main
+    id="cars"
+    class="page"
+>
+
+<section class="database-page">
+
+
+    <div class="database-header">
+
+        <div class="eyebrow">
+
+            <i></i>
+
+            AUTOMOTIVE DATABASE
+
+        </div>
+
+
+        <h1>
+            Cars Marketplace
+        </h1>
+
+
+        <p>
+
+            Database kendaraan produksi dari berbagai
+            manufacturer. Cari berdasarkan brand,
+            powertrain, body type, atau harga.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- FILTER -->
+
+    <div class="filter-panel">
+
+
+        <div class="search-box">
+
+            <span>
+                ⌕
+            </span>
+
+            <input
+                id="carSearch"
+                type="text"
+                placeholder="Search car or brand..."
+                oninput="renderCars()"
+            >
+
+        </div>
+
+
+        <select
+            id="brandFilter"
+            onchange="renderCars()"
+        >
+
+            <option value="all">
+                All Brands
+            </option>
+
+        </select>
+
+
+        <select
+            id="fuelFilter"
+            onchange="renderCars()"
+        >
+
+            <option value="all">
+                All Powertrains
+            </option>
+
+            <option value="Petrol">
+                Petrol
+            </option>
+
+            <option value="Diesel">
+                Diesel
+            </option>
+
+            <option value="Hybrid">
+                Hybrid
+            </option>
+
+            <option value="EV">
+                Electric
+            </option>
+
+        </select>
+
+
+        <select
+            id="bodyFilter"
+            onchange="renderCars()"
+        >
+
+            <option value="all">
+                All Body Types
+            </option>
+
+            <option value="Hatchback">
+                Hatchback
+            </option>
+
+            <option value="Sedan">
+                Sedan
+            </option>
+
+            <option value="SUV">
+                SUV
+            </option>
+
+            <option value="MPV">
+                MPV
+            </option>
+
+            <option value="Coupe">
+                Coupe
+            </option>
+
+            <option value="Sports Car">
+                Sports Car
+            </option>
+
+        </select>
+
+
+        <select
+            id="sortFilter"
+            onchange="renderCars()"
+        >
+
+            <option value="default">
+                Sort
+            </option>
+
+            <option value="low">
+                Price: Low → High
+            </option>
+
+            <option value="high">
+                Price: High → Low
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <!-- CAR GRID -->
+
+    <div
+        class="car-grid"
+        id="carGrid"
+    ></div>
+
+
+
+    <div class="database-status">
+
+        <div>
+
+            <span class="live-dot"></span>
+
+            Database aktif
+
+        </div>
+
+
+        <div>
+
+            Harga:
+            <strong style="color:white">
+                acuan Indonesia
+            </strong>
+
+            • Update:
+            <strong style="color:white">
+                18 Agustus 2026
+            </strong>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     MOTORSPORT DATABASE
+========================================================= -->
+
+<main
+    id="motorsport"
+    class="page"
+>
+
+<section class="motorsport">
+
+
+    <div class="motorsport-header">
+
+        <div class="eyebrow">
+
+            <i></i>
+
+            MOTORSPORT DATABASE
+
+        </div>
+
+
+        <h1>
+            Racing Machines
+        </h1>
+
+
+        <p>
+
+            Dari Formula 1 sampai mobil Group C,
+            dari MotoGP sampai Rally. Dunia kendaraan
+            kompetisi dalam satu database.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="racing-table">
+
+
+        <div class="racing-row header">
+
+            <div>
+                VEHICLE
+            </div>
+
+            <div>
+                CATEGORY
+            </div>
+
+            <div>
+                ENGINE
+            </div>
+
+            <div>
+                POWER
+            </div>
+
+            <div>
+                DRIVE
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    Toyota GR010 Hybrid
+                </strong>
+            </div>
+
+            <div>
+                WEC Hypercar
+            </div>
+
+            <div>
+                2.4L V6 Turbo Hybrid
+            </div>
+
+            <div>
+                ~500 kW
+            </div>
+
+            <div>
+                AWD
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    Porsche 963
+                </strong>
+            </div>
+
+            <div>
+                WEC Hypercar
+            </div>
+
+            <div>
+                4.6L V8 Twin Turbo
+            </div>
+
+            <div>
+                ~500 kW
+            </div>
+
+            <div>
+                AWD
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    Ferrari 499P
+                </strong>
+            </div>
+
+            <div>
+                WEC Hypercar
+            </div>
+
+            <div>
+                3.0L V6 Twin Turbo
+            </div>
+
+            <div>
+                ~500 kW
+            </div>
+
+            <div>
+                AWD
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    Mazda 787B
+                </strong>
+            </div>
+
+            <div>
+                Group C
+            </div>
+
+            <div>
+                2.6L R26B Rotary
+            </div>
+
+            <div>
+                ~700 HP
+            </div>
+
+            <div>
+                RWD
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    Porsche 962C
+                </strong>
+            </div>
+
+            <div>
+                Group C
+            </div>
+
+            <div>
+                3.0L Flat-6 Turbo
+            </div>
+
+            <div>
+                ~680 HP
+            </div>
+
+            <div>
+                RWD
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    BMW M4 GT3
+                </strong>
+            </div>
+
+            <div>
+                GT3
+            </div>
+
+            <div>
+                3.0L Twin Turbo I6
+            </div>
+
+            <div>
+                ~590 HP
+            </div>
+
+            <div>
+                RWD
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    Porsche 911 GT3 R
+                </strong>
+            </div>
+
+            <div>
+                GT3
+            </div>
+
+            <div>
+                4.2L Flat-6
+            </div>
+
+            <div>
+                ~565 HP
+            </div>
+
+            <div>
+                RWD
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    Mercedes-AMG GT3
+                </strong>
+            </div>
+
+            <div>
+                GT3
+            </div>
+
+            <div>
+                6.2L V8
+            </div>
+
+            <div>
+                ~650 HP
+            </div>
+
+            <div>
+                RWD
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    Toyota GR Yaris Rally1
+                </strong>
+            </div>
+
+            <div>
+                WRC
+            </div>
+
+            <div>
+                1.6L Turbo Hybrid
+            </div>
+
+            <div>
+                ~500 HP
+            </div>
+
+            <div>
+                AWD
+            </div>
+
+        </div>
+
+
+        <div class="racing-row">
+
+            <div>
+                <strong>
+                    Ducati Desmosedici GP
+                </strong>
+            </div>
+
+            <div>
+                MotoGP
+            </div>
+
+            <div>
+                1000cc V4
+            </div>
+
+            <div>
+                ~270 HP
+            </div>
+
+            <div>
+                RWD
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     RACING SERIES
+========================================================= -->
+
+<main
+    id="series"
+    class="page"
+>
+
+<section class="motorsport">
+
+
+    <div class="motorsport-header">
+
+        <div class="eyebrow">
+
+            <i></i>
+
+            RACING SERIES
+
+        </div>
+
+
+        <h1>
+            World Racing
+        </h1>
+
+
+        <p>
+
+            Berbagai disiplin motorsport dari
+            single-seater, endurance, GT, motorcycle,
+            rally hingga stock car racing.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="series-grid">
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🏎️
+            </div>
+
+            <h3>
+                Formula 1
+            </h3>
+
+            <p>
+                Puncak single-seater motorsport dengan
+                teknologi hybrid dan aerodinamika tingkat tinggi.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    FIA
+                </span>
+
+                <span class="tag">
+                    Hybrid
+                </span>
+
+                <span class="tag">
+                    Open Wheel
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🏎️
+            </div>
+
+            <h3>
+                Formula 2
+            </h3>
+
+            <p>
+                Jenjang penting menuju Formula 1
+                untuk pembalap single-seater.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    FIA
+                </span>
+
+                <span class="tag">
+                    Junior
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🏎️
+            </div>
+
+            <h3>
+                Formula 3
+            </h3>
+
+            <p>
+                Kompetisi junior formula yang menjadi
+                salah satu tahapan karier pembalap.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    FIA
+                </span>
+
+                <span class="tag">
+                    Junior
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                ⚡
+            </div>
+
+            <h3>
+                Formula E
+            </h3>
+
+            <p>
+                Single-seater listrik dengan teknologi
+                elektrifikasi tingkat tinggi.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    EV
+                </span>
+
+                <span class="tag">
+                    Electric
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🏁
+            </div>
+
+            <h3>
+                FIA WEC
+            </h3>
+
+            <p>
+                Endurance racing dengan Hypercar,
+                LMH, LMDh dan LMGT3.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    Hypercar
+                </span>
+
+                <span class="tag">
+                    LMGT3
+                </span>
+
+                <span class="tag">
+                    Le Mans
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🚗
+            </div>
+
+            <h3>
+                GT3
+            </h3>
+
+            <p>
+                Mobil balap berbasis kendaraan produksi
+                dengan berbagai manufacturer.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    GT3
+                </span>
+
+                <span class="tag">
+                    Customer Racing
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🚗
+            </div>
+
+            <h3>
+                GT4
+            </h3>
+
+            <p>
+                Kategori GT yang lebih dekat dengan
+                kendaraan produksi.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    GT4
+                </span>
+
+                <span class="tag">
+                    Production Based
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🏍️
+            </div>
+
+            <h3>
+                MotoGP
+            </h3>
+
+            <p>
+                Puncak kompetisi prototype motorcycle
+                dunia.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    Prototype
+                </span>
+
+                <span class="tag">
+                    1000cc
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🌪️
+            </div>
+
+            <h3>
+                WRC
+            </h3>
+
+            <p>
+                World Rally Championship dengan
+                berbagai permukaan dan kondisi ekstrem.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    Rally1
+                </span>
+
+                <span class="tag">
+                    AWD
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🇺🇸
+            </div>
+
+            <h3>
+                NASCAR
+            </h3>
+
+            <p>
+                Stock car racing Amerika dengan
+                karakteristik oval racing.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    Stock Car
+                </span>
+
+                <span class="tag">
+                    Oval
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🏎️
+            </div>
+
+            <h3>
+                IndyCar
+            </h3>
+
+            <p>
+                Open-wheel racing Amerika dengan
+                oval dan road course.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    Open Wheel
+                </span>
+
+                <span class="tag">
+                    Oval
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="series-card">
+
+            <div class="series-icon">
+                🏁
+            </div>
+
+            <h3>
+                DTM
+            </h3>
+
+            <p>
+                GT racing dengan kendaraan
+                performa tinggi berbasis GT3.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">
+                    GT3
+                </span>
+
+                <span class="tag">
+                    Germany
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<main
+    id="about"
+    class="page"
+>
+
+<section class="section">
+
+
+    <div class="eyebrow">
+
+        <i></i>
+
+        ABOUT PROJECT
+
+    </div>
+
+
+    <div
+        class="about-grid"
+        style="margin-top:25px"
+    >
+
+
+        <div class="about-box">
+
+            <h2>
+                THOHA AUTOMOTIVE
+            </h2>
+
+
+            <p>
+
+                THOHA Automotive adalah konsep
+                automotive database yang menggabungkan
+                kendaraan produksi dan motorsport
+                dalam satu platform modern.
+
+            </p>
+
+
+            <br>
+
+
+            <p>
+
+                Fokus utamanya adalah memberikan
+                informasi yang mudah dipahami mengenai
+                mobil, spesifikasi, powertrain,
+                harga acuan dan dunia motorsport.
+
+            </p>
+
+
+            <br>
+
+
+            <p>
+
+                Website ini menggunakan HTML, CSS
+                dan JavaScript dalam satu file sehingga
+                mudah dikembangkan dan dimodifikasi.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="about-box">
+
+            <div class="info-row">
+
+                <small>
+                    PROJECT
+                </small>
+
+                <strong>
+                    THOHA Automotive
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <small>
+                    VERSION
+                </small>
+
+                <strong>
+                    3.0 Professional
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <small>
+                    TECHNOLOGY
+                </small>
+
+                <strong>
+                    HTML • CSS • JavaScript
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <small>
+                    DATABASE
+                </small>
+
+                <strong>
+                    Automotive + Motorsport
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <small>
+                    DESIGN
+                </small>
+
+                <strong>
+                    Futuristic • Elegant • Professional
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div>
+        © 2026
+        <strong>
+            THOHA AUTOMOTIVE
+        </strong>
+    </div>
+
+
+    <div>
+        Built for automotive enthusiasts.
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     CAR DETAIL MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="carModal"
+    onclick="closeModal(event)"
+>
+
+    <div
+        class="modal-box"
+        onclick="event.stopPropagation()"
+    >
+
+        <div class="modal-top">
+
+            <div>
+
+                <div
+                    class="modal-brand"
+                    id="modalBrand"
+                >
+                </div>
+
+                <div
+                    class="modal-title"
+                    id="modalTitle"
+                >
+                </div>
+
+            </div>
+
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-price"
+            id="modalPrice"
+        >
+        </div>
+
+
+        <div
+            class="modal-grid"
+            id="modalGrid"
+        >
+        </div>
+
+
+        <div
+            class="last-update"
+            id="modalUpdate"
+        >
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   AUTOMOTIVE DATABASE
+========================================================= */
+
+const cars = [
+
+/* =========================
+   TOYOTA
+========================= */
+
+{
+brand:"Toyota",
+name:"Avanza",
+price:239000000,
+fuel:"Petrol",
+body:"MPV",
+engine:"1.5L 4-Cylinder",
+power:"106 HP",
+torque:"137 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Toyota",
+name:"Innova Zenix",
+price:430000000,
+fuel:"Petrol",
+body:"MPV",
+engine:"2.0L 4-Cylinder",
+power:"174 HP",
+torque:"205 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Toyota",
+name:"Innova Zenix Hybrid",
+price:485000000,
+fuel:"Hybrid",
+body:"MPV",
+engine:"2.0L Hybrid",
+power:"~184 HP",
+torque:"188 Nm",
+transmission:"e-CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Toyota",
+name:"Fortuner",
+price:590000000,
+fuel:"Diesel",
+body:"SUV",
+engine:"2.8L Turbo Diesel",
+power:"201 HP",
+torque:"500 Nm",
+transmission:"6-Speed AT",
+drive:"4WD",
+acceleration:"—"
+},
+
+{
+brand:"Toyota",
+name:"GR Yaris",
+price:1150000000,
+fuel:"Petrol",
+body:"Hatchback",
+engine:"1.6L Turbo 3-Cyl",
+power:"~280 HP",
+torque:"390 Nm",
+transmission:"8-Speed AT",
+drive:"AWD",
+acceleration:"~5.2 sec"
+},
+
+{
+brand:"Toyota",
+name:"GR Supra",
+price:2300000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"3.0L Turbo I6",
+power:"382 HP",
+torque:"500 Nm",
+transmission:"8-Speed AT",
+drive:"RWD",
+acceleration:"~4.1 sec"
+},
+
+
+/* =========================
+   HONDA
+========================= */
+
+{
+brand:"Honda",
+name:"Brio",
+price:170400000,
+fuel:"Petrol",
+body:"Hatchback",
+engine:"1.2L 4-Cylinder",
+power:"89 HP",
+torque:"110 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Honda",
+name:"City",
+price:344000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"1.5L 4-Cylinder",
+power:"119 HP",
+torque:"145 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Honda",
+name:"HR-V",
+price:385000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"1.5L 4-Cylinder",
+power:"119 HP",
+torque:"145 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Honda",
+name:"Civic RS",
+price:610000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"1.5L Turbo",
+power:"178 HP",
+torque:"240 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"~8 sec"
+},
+
+{
+brand:"Honda",
+name:"Civic Type R",
+price:1400000000,
+fuel:"Petrol",
+body:"Hatchback",
+engine:"2.0L Turbo I4",
+power:"319 HP",
+torque:"420 Nm",
+transmission:"6-Speed Manual",
+drive:"FWD",
+acceleration:"~5.5 sec"
+},
+
+
+/* =========================
+   NISSAN
+========================= */
+
+{
+brand:"Nissan",
+name:"Kicks e-Power",
+price:330000000,
+fuel:"Hybrid",
+body:"SUV",
+engine:"1.2L + Electric",
+power:"~134 HP",
+torque:"280 Nm",
+transmission:"e-Power",
+drive:"FWD",
+acceleration:"~9 sec"
+},
+
+{
+brand:"Nissan",
+name:"X-Trail",
+price:690000000,
+fuel:"Hybrid",
+body:"SUV",
+engine:"1.5L Turbo Hybrid",
+power:"~161 HP",
+torque:"330 Nm",
+transmission:"e-Power",
+drive:"AWD",
+acceleration:"—"
+},
+
+{
+brand:"Nissan",
+name:"GT-R",
+price:5000000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"3.8L Twin Turbo V6",
+power:"565 HP",
+torque:"633 Nm",
+transmission:"6-Speed DCT",
+drive:"AWD",
+acceleration:"~2.9 sec"
+},
+
+
+/* =========================
+   MAZDA
+========================= */
+
+{
+brand:"Mazda",
+name:"Mazda2",
+price:371100000,
+fuel:"Petrol",
+body:"Hatchback",
+engine:"1.5L Skyactiv-G",
+power:"111 HP",
+torque:"144 Nm",
+transmission:"6-Speed AT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Mazda",
+name:"CX-3",
+price:402500000,
+fuel:"Petrol",
+body:"SUV",
+engine:"1.5L Skyactiv-G",
+power:"111 HP",
+torque:"144 Nm",
+transmission:"6-Speed AT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Mazda",
+name:"CX-5",
+price:647700000,
+fuel:"Petrol",
+body:"SUV",
+engine:"2.5L Skyactiv-G",
+power:"188 HP",
+torque:"252 Nm",
+transmission:"6-Speed AT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Mazda",
+name:"CX-60",
+price:720000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"3.3L Inline-6",
+power:"~280 HP",
+torque:"450 Nm",
+transmission:"8-Speed AT",
+drive:"RWD",
+acceleration:"—"
+},
+
+
+/* =========================
+   HYUNDAI
+========================= */
+
+{
+brand:"Hyundai",
+name:"Stargazer",
+price:258200000,
+fuel:"Petrol",
+body:"MPV",
+engine:"1.5L 4-Cylinder",
+power:"115 HP",
+torque:"144 Nm",
+transmission:"IVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Hyundai",
+name:"Creta",
+price:307800000,
+fuel:"Petrol",
+body:"SUV",
+engine:"1.5L 4-Cylinder",
+power:"113 HP",
+torque:"144 Nm",
+transmission:"IVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Hyundai",
+name:"Santa Fe",
+price:735800000,
+fuel:"Hybrid",
+body:"SUV",
+engine:"1.6L Turbo Hybrid",
+power:"~235 HP",
+torque:"367 Nm",
+transmission:"6-Speed AT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Hyundai",
+name:"IONIQ 5",
+price:809000000,
+fuel:"EV",
+body:"SUV",
+engine:"Electric",
+power:"~214 HP",
+torque:"350 Nm",
+transmission:"Single Speed",
+drive:"RWD",
+acceleration:"~7.4 sec"
+},
+
+{
+brand:"Hyundai",
+name:"IONIQ 5 N",
+price:1500000000,
+fuel:"EV",
+body:"Sports Car",
+engine:"Dual Electric Motor",
+power:"641 HP",
+torque:"770 Nm",
+transmission:"Single Speed",
+drive:"AWD",
+acceleration:"3.25 sec"
+},
+
+
+/* =========================
+   BYD
+========================= */
+
+{
+brand:"BYD",
+name:"Dolphin",
+price:399000000,
+fuel:"EV",
+body:"Hatchback",
+engine:"Electric",
+power:"204 HP",
+torque:"310 Nm",
+transmission:"Single Speed",
+drive:"FWD",
+acceleration:"7 sec"
+},
+
+{
+brand:"BYD",
+name:"Atto 3",
+price:465000000,
+fuel:"EV",
+body:"SUV",
+engine:"Electric",
+power:"204 HP",
+torque:"310 Nm",
+transmission:"Single Speed",
+drive:"FWD",
+acceleration:"7.3 sec"
+},
+
+{
+brand:"BYD",
+name:"Seal",
+price:639000000,
+fuel:"EV",
+body:"Sedan",
+engine:"Dual Electric Motor",
+power:"530 HP",
+torque:"670 Nm",
+transmission:"Single Speed",
+drive:"AWD",
+acceleration:"3.8 sec"
+},
+
+{
+brand:"BYD",
+name:"Sealion 7",
+price:730000000,
+fuel:"EV",
+body:"SUV",
+engine:"Dual Electric Motor",
+power:"~523 HP",
+torque:"690 Nm",
+transmission:"Single Speed",
+drive:"AWD",
+acceleration:"4.5 sec"
+},
+
+
+/* =========================
+   BMW
+========================= */
+
+{
+brand:"BMW",
+name:"218i Gran Coupe",
+price:1048000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"1.5L Turbo I3",
+power:"156 HP",
+torque:"230 Nm",
+transmission:"7-Speed DCT",
+drive:"FWD",
+acceleration:"8.6 sec"
+},
+
+{
+brand:"BMW",
+name:"320i",
+price:1205000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"2.0L Turbo I4",
+power:"184 HP",
+torque:"300 Nm",
+transmission:"8-Speed AT",
+drive:"RWD",
+acceleration:"7.1 sec"
+},
+
+{
+brand:"BMW",
+name:"330i",
+price:1315000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"2.0L Turbo I4",
+power:"258 HP",
+torque:"400 Nm",
+transmission:"8-Speed AT",
+drive:"RWD",
+acceleration:"5.8 sec"
+},
+
+{
+brand:"BMW",
+name:"X1 sDrive18i",
+price:1029000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"1.5L Turbo I3",
+power:"156 HP",
+torque:"230 Nm",
+transmission:"7-Speed DCT",
+drive:"FWD",
+acceleration:"9 sec"
+},
+
+{
+brand:"BMW",
+name:"M3 Competition",
+price:2870000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"3.0L Twin Turbo I6",
+power:"503 HP",
+torque:"650 Nm",
+transmission:"8-Speed AT",
+drive:"AWD",
+acceleration:"3.5 sec"
+},
+
+{
+brand:"BMW",
+name:"i5 eDrive40",
+price:2225000000,
+fuel:"EV",
+body:"Sedan",
+engine:"Electric",
+power:"340 HP",
+torque:"430 Nm",
+transmission:"Single Speed",
+drive:"RWD",
+acceleration:"6 sec"
+},
+
+
+/* =========================
+   MERCEDES
+========================= */
+
+{
+brand:"Mercedes-Benz",
+name:"C 200",
+price:1200000000,
+fuel:"Hybrid",
+body:"Sedan",
+engine:"1.5L Turbo Mild Hybrid",
+power:"204 HP",
+torque:"300 Nm",
+transmission:"9G-Tronic",
+drive:"RWD",
+acceleration:"7.3 sec"
+},
+
+{
+brand:"Mercedes-AMG",
+name:"C 43",
+price:2100000000,
+fuel:"Hybrid",
+body:"Sedan",
+engine:"2.0L Turbo Hybrid",
+power:"416 HP",
+torque:"500 Nm",
+transmission:"9-Speed AT",
+drive:"AWD",
+acceleration:"4.6 sec"
+},
+
+{
+brand:"Mercedes-AMG",
+name:"GT 63 S",
+price:5000000000,
+fuel:"Hybrid",
+body:"Sports Car",
+engine:"4.0L V8 Hybrid",
+power:"~805 HP",
+torque:"1430 Nm",
+transmission:"9-Speed AT",
+drive:"AWD",
+acceleration:"2.8 sec"
+},
+
+
+/* =========================
+   AUDI
+========================= */
+
+{
+brand:"Audi",
+name:"A4",
+price:950000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"2.0L Turbo",
+power:"190 HP",
+torque:"320 Nm",
+transmission:"7-Speed S-Tronic",
+drive:"FWD",
+acceleration:"7.3 sec"
+},
+
+{
+brand:"Audi",
+name:"Q5",
+price:1200000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"2.0L Turbo",
+power:"249 HP",
+torque:"370 Nm",
+transmission:"7-Speed S-Tronic",
+drive:"AWD",
+acceleration:"6.3 sec"
+},
+
+{
+brand:"Audi",
+name:"RS 5",
+price:2200000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"2.9L Twin Turbo V6",
+power:"444 HP",
+torque:"600 Nm",
+transmission:"8-Speed AT",
+drive:"AWD",
+acceleration:"3.9 sec"
+},
+
+
+/* =========================
+   PORSCHE
+========================= */
+
+{
+brand:"Porsche",
+name:"718 Cayman",
+price:2500000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"2.0L Turbo Flat-4",
+power:"300 HP",
+torque:"380 Nm",
+transmission:"7-Speed PDK",
+drive:"RWD",
+acceleration:"5.1 sec"
+},
+
+{
+brand:"Porsche",
+name:"911 Carrera",
+price:4300000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"3.0L Twin Turbo Flat-6",
+power:"394 HP",
+torque:"450 Nm",
+transmission:"8-Speed PDK",
+drive:"RWD",
+acceleration:"4.1 sec"
+},
+
+{
+brand:"Porsche",
+name:"911 Turbo S",
+price:8500000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"3.7L Twin Turbo Flat-6",
+power:"640 HP",
+torque:"800 Nm",
+transmission:"8-Speed PDK",
+drive:"AWD",
+acceleration:"2.7 sec"
+},
+
+
+/* =========================
+   FORD
+========================= */
+
+{
+brand:"Ford",
+name:"Ranger",
+price:490000000,
+fuel:"Diesel",
+body:"SUV",
+engine:"2.0L Bi-Turbo Diesel",
+power:"210 HP",
+torque:"500 Nm",
+transmission:"10-Speed AT",
+drive:"4WD",
+acceleration:"—"
+},
+
+{
+brand:"Ford",
+name:"Mustang GT",
+price:2200000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"5.0L V8",
+power:"480 HP",
+torque:"567 Nm",
+transmission:"10-Speed AT",
+drive:"RWD",
+acceleration:"4.2 sec"
+},
+
+
+/* =========================
+   KIA
+========================= */
+
+{
+brand:"Kia",
+name:"Seltos",
+price:420000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"1.5L Turbo",
+power:"158 HP",
+torque:"253 Nm",
+transmission:"7-Speed DCT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Kia",
+name:"EV6",
+price:1200000000,
+fuel:"EV",
+body:"SUV",
+engine:"Dual Electric Motor",
+power:"~577 HP",
+torque:"740 Nm",
+transmission:"Single Speed",
+drive:"AWD",
+acceleration:"3.5 sec"
+},
+
+
+/* =========================
+   SUBARU
+========================= */
+
+{
+brand:"Subaru",
+name:"BRZ",
+price:850000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"2.4L Boxer",
+power:"228 HP",
+torque:"250 Nm",
+transmission:"6-Speed AT",
+drive:"RWD",
+acceleration:"6.3 sec"
+},
+
+{
+brand:"Subaru",
+name:"WRX",
+price:850000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"2.4L Turbo Boxer",
+power:"271 HP",
+torque:"350 Nm",
+transmission:"CVT",
+drive:"AWD",
+acceleration:"5.5 sec"
+},
+
+
+/* =========================
+   MITSUBISHI
+========================= */
+
+{
+brand:"Mitsubishi",
+name:"Xpander",
+price:270000000,
+fuel:"Petrol",
+body:"MPV",
+engine:"1.5L 4-Cylinder",
+power:"103 HP",
+torque:"141 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Mitsubishi",
+name:"Pajero Sport",
+price:600000000,
+fuel:"Diesel",
+body:"SUV",
+engine:"2.4L Turbo Diesel",
+power:"181 HP",
+torque:"430 Nm",
+transmission:"8-Speed AT",
+drive:"4WD",
+acceleration:"—"
+},
+
+
+/* =========================
+   SUZUKI
+========================= */
+
+{
+brand:"Suzuki",
+name:"Swift",
+price:250000000,
+fuel:"Petrol",
+body:"Hatchback",
+engine:"1.2L 3-Cylinder",
+power:"82 HP",
+torque:"112 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+{
+brand:"Suzuki",
+name:"Jimny",
+price:470000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"1.5L 4-Cylinder",
+power:"102 HP",
+torque:"130 Nm",
+transmission:"4-Speed AT",
+drive:"4WD",
+acceleration:"—"
+},
+
+
+/* =========================
+   WULING
+========================= */
+
+{
+brand:"Wuling",
+name:"Air ev",
+price:180000000,
+fuel:"EV",
+body:"Hatchback",
+engine:"Electric",
+power:"40 HP",
+torque:"110 Nm",
+transmission:"Single Speed",
+drive:"RWD",
+acceleration:"—"
+},
+
+{
+brand:"Wuling",
+name:"Alvez",
+price:220000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"1.5L 4-Cylinder",
+power:"105 HP",
+torque:"143 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+
+/* =========================
+   MG
+========================= */
+
+{
+brand:"MG",
+name:"4 EV",
+price:420000000,
+fuel:"EV",
+body:"Hatchback",
+engine:"Electric",
+power:"170 HP",
+torque:"250 Nm",
+transmission:"Single Speed",
+drive:"RWD",
+acceleration:"7.7 sec"
+},
+
+{
+brand:"MG",
+name:"ZS",
+price:330000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"1.5L 4-Cylinder",
+power:"106 HP",
+torque:"141 Nm",
+transmission:"CVT",
+drive:"FWD",
+acceleration:"—"
+},
+
+
+/* =========================
+   VOLKSWAGEN
+========================= */
+
+{
+brand:"Volkswagen",
+name:"Tiguan",
+price:780000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"1.4L Turbo",
+power:"150 HP",
+torque:"250 Nm",
+transmission:"6-Speed DSG",
+drive:"FWD",
+acceleration:"9.2 sec"
+},
+
+
+/* =========================
+   LEXUS
+========================= */
+
+{
+brand:"Lexus",
+name:"ES 300h",
+price:1400000000,
+fuel:"Hybrid",
+body:"Sedan",
+engine:"2.5L Hybrid",
+power:"215 HP",
+torque:"221 Nm",
+transmission:"e-CVT",
+drive:"FWD",
+acceleration:"8.9 sec"
+},
+
+{
+brand:"Lexus",
+name:"RX 350h",
+price:1800000000,
+fuel:"Hybrid",
+body:"SUV",
+engine:"2.5L Hybrid",
+power:"~250 HP",
+torque:"—",
+transmission:"e-CVT",
+drive:"AWD",
+acceleration:"7.4 sec"
+},
+
+{
+brand:"Lexus",
+name:"LC 500",
+price:4500000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"5.0L V8",
+power:"471 HP",
+torque:"540 Nm",
+transmission:"10-Speed AT",
+drive:"RWD",
+acceleration:"4.4 sec"
+},
+
+
+/* =========================
+   FERRARI
+========================= */
+
+{
+brand:"Ferrari",
+name:"296 GTB",
+price:12000000000,
+fuel:"Hybrid",
+body:"Sports Car",
+engine:"3.0L V6 Twin Turbo Hybrid",
+power:"819 HP",
+torque:"740 Nm",
+transmission:"8-Speed DCT",
+drive:"RWD",
+acceleration:"2.9 sec"
+},
+
+{
+brand:"Ferrari",
+name:"SF90 Stradale",
+price:15000000000,
+fuel:"Hybrid",
+body:"Sports Car",
+engine:"4.0L V8 Hybrid",
+power:"986 HP",
+torque:"800 Nm",
+transmission:"8-Speed DCT",
+drive:"AWD",
+acceleration:"2.5 sec"
+},
+
+
+/* =========================
+   LAMBORGHINI
+========================= */
+
+{
+brand:"Lamborghini",
+name:"Huracan",
+price:9000000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"5.2L V10",
+power:"631 HP",
+torque:"600 Nm",
+transmission:"7-Speed DCT",
+drive:"AWD",
+acceleration:"2.9 sec"
+},
+
+{
+brand:"Lamborghini",
+name:"Revuelto",
+price:13000000000,
+fuel:"Hybrid",
+body:"Sports Car",
+engine:"6.5L V12 Hybrid",
+power:"1001 HP",
+torque:"725 Nm",
+transmission:"8-Speed DCT",
+drive:"AWD",
+acceleration:"2.5 sec"
+},
+
+
+/* =========================
+   MCLAREN
+========================= */
+
+{
+brand:"McLaren",
+name:"750S",
+price:12000000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"4.0L Twin Turbo V8",
+power:"740 HP",
+torque:"800 Nm",
+transmission:"7-Speed DCT",
+drive:"RWD",
+acceleration:"2.8 sec"
+},
+
+
+/* =========================
+   ASTON MARTIN
+========================= */
+
+{
+brand:"Aston Martin",
+name:"Vantage",
+price:8000000000,
+fuel:"Petrol",
+body:"Sports Car",
+engine:"4.0L Twin Turbo V8",
+power:"656 HP",
+torque:"800 Nm",
+transmission:"8-Speed AT",
+drive:"RWD",
+acceleration:"3.4 sec"
+},
+
+
+/* =========================
+   BENTLEY
+========================= */
+
+{
+brand:"Bentley",
+name:"Continental GT",
+price:9000000000,
+fuel:"Hybrid",
+body:"Coupe",
+engine:"4.0L V8 Hybrid",
+power:"771 HP",
+torque:"1000 Nm",
+transmission:"8-Speed DCT",
+drive:"AWD",
+acceleration:"3.2 sec"
+},
+
+
+/* =========================
+   ROLLS ROYCE
+========================= */
+
+{
+brand:"Rolls-Royce",
+name:"Ghost",
+price:12000000000,
+fuel:"Petrol",
+body:"Sedan",
+engine:"6.75L Twin Turbo V12",
+power:"563 HP",
+torque:"850 Nm",
+transmission:"8-Speed AT",
+drive:"AWD",
+acceleration:"4.8 sec"
+},
+
+{
+brand:"Rolls-Royce",
+name:"Cullinan",
+price:15000000000,
+fuel:"Petrol",
+body:"SUV",
+engine:"6.75L Twin Turbo V12",
+power:"563 HP",
+torque:"850 Nm",
+transmission:"8-Speed AT",
+drive:"AWD",
+acceleration:"5.2 sec"
+}
+
+];
+
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function showPage(pageId, button){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page=>{
+            page.classList.remove("active");
+        });
+
+
+    const page =
+        document.getElementById(pageId);
+
+    if(page){
+        page.classList.add("active");
+    }
+
+
+    document
+        .querySelectorAll(".nav-links button")
+        .forEach(btn=>{
+            btn.classList.remove("active");
+        });
+
+
+    if(button){
+        button.classList.add("active");
+    }
+
+
+    document
+        .getElementById("navLinks")
+        .classList.remove("show");
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+
+/* =========================================================
+   MOBILE NAV
+========================================================= */
+
+function toggleMenu(){
+
+    document
+        .getElementById("navLinks")
+        .classList.toggle("show");
+
+}
+
+
+
+/* =========================================================
+   FORMAT PRICE
+========================================================= */
+
+function formatPrice(price){
+
+    return new Intl.NumberFormat(
+        "id-ID",
+        {
+            style:"currency",
+            currency:"IDR",
+            maximumFractionDigits:0
+        }
+    ).format(price);
+
+}
+
+
+
+/* =========================================================
+   CREATE BRAND FILTER
+========================================================= */
+
+function createBrandFilter(){
+
+    const select =
+        document.getElementById(
+            "brandFilter"
+        );
+
+
+    const brands =
+        [...new Set(
+            cars.map(car=>car.brand)
+        )].sort();
+
+
+    brands.forEach(brand=>{
+
+        const option =
+            document.createElement("option");
+
+        option.value = brand;
+
+        option.textContent = brand;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+
+/* =========================================================
+   ENERGY CLASS
+========================================================= */
+
+function energyClass(fuel){
+
+    if(fuel==="EV"){
+        return "ev";
+    }
+
+    if(fuel==="Hybrid"){
+        return "hybrid";
+    }
+
+    if(fuel==="Diesel"){
+        return "diesel";
+    }
+
+    return "petrol";
+
+}
+
+
+
+/* =========================================================
+   RENDER CARS
+========================================================= */
+
+function renderCars(){
+
+    const grid =
+        document.getElementById(
+            "carGrid"
+        );
+
+
+    const search =
+        document
+            .getElementById("carSearch")
+            .value
+            .toLowerCase();
+
+
+    const brand =
+        document
+            .getElementById("brandFilter")
+            .value;
+
+
+    const fuel =
+        document
+            .getElementById("fuelFilter")
+            .value;
+
+
+    const body =
+        document
+            .getElementById("bodyFilter")
+            .value;
+
+
+    const sort =
+        document
+            .getElementById("sortFilter")
+            .value;
+
+
+    let filtered =
+        cars.filter(car=>{
+
+            const matchesSearch =
+                car.name
+                    .toLowerCase()
+                    .includes(search)
+                ||
+                car.brand
+                    .toLowerCase()
+                    .includes(search);
+
+
+            const matchesBrand =
+                brand==="all"
+                ||
+                car.brand===brand;
+
+
+            const matchesFuel =
+                fuel==="all"
+                ||
+                car.fuel===fuel;
+
+
+            const matchesBody =
+                body==="all"
+                ||
+                car.body===body;
+
+
+            return (
+                matchesSearch &&
+                matchesBrand &&
+                matchesFuel &&
+                matchesBody
+            );
+
+        });
+
+
+    if(sort==="low"){
+
+        filtered.sort(
+            (a,b)=>
+                a.price-b.price
+        );
+
+    }
+
+
+    if(sort==="high"){
+
+        filtered.sort(
+            (a,b)=>
+                b.price-a.price
+        );
+
+    }
+
+
+    if(filtered.length===0){
+
+        grid.innerHTML=`
+
+            <div class="empty">
+
+                <h3>
+                    Mobil tidak ditemukan
+                </h3>
+
+                <p>
+                    Coba ubah keyword atau filter.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    grid.innerHTML =
+        filtered.map((car,index)=>`
+
+            <div class="car-card">
+
+                <div class="car-top">
+
+                    <div class="brand-name">
+                        ${car.brand.toUpperCase()}
+                    </div>
+
+                    <div class="type-badge">
+                        ${car.body}
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    ${car.name}
+                </h3>
+
+
+                <div class="car-model">
+                    ${car.brand}
+                </div>
+
+
+                <div class="price">
+                    ${formatPrice(car.price)}
+                </div>
+
+
+                <div class="price-label">
+                    Harga acuan / mulai
+                </div>
+
+
+                <div
+                    class="energy ${energyClass(car.fuel)}"
+                >
+                    ${car.fuel}
+                </div>
+
+
+                <div class="car-specs">
+
+
+                    <div class="car-spec">
+
+                        <small>
+                            ENGINE
+                        </small>
+
+                        <strong>
+                            ${car.engine}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="car-spec">
+
+                        <small>
+                            POWER
+                        </small>
+
+                        <strong>
+                            ${car.power}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="car-spec">
+
+                        <small>
+                            TRANSMISSION
+                        </small>
+
+                        <strong>
+                            ${car.transmission}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="car-spec">
+
+                        <small>
+                            DRIVETRAIN
+                        </small>
+
+                        <strong>
+                            ${car.drive}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="details-btn"
+                    onclick="openModal(${indexOfCar(car)})"
+                >
+                    View Full Specifications →
+                </button>
+
+            </div>
+
+        `).join("");
+
+}
+
+
+
+/* =========================================================
+   GET ORIGINAL INDEX
+========================================================= */
+
+function indexOfCar(car){
+
+    return cars.indexOf(car);
+
+}
+
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+function openModal(index){
+
+    const car =
+        cars[index];
+
+
+    document
+        .getElementById("modalBrand")
+        .textContent =
+            car.brand.toUpperCase();
+
+
+    document
+        .getElementById("modalTitle")
+        .textContent =
+            car.name;
+
+
+    document
+        .getElementById("modalPrice")
+        .textContent =
+            formatPrice(car.price);
+
+
+    document
+        .getElementById("modalGrid")
+        .innerHTML=`
+
+            <div class="modal-spec">
+
+                <small>
+                    ENGINE
+                </small>
+
+                <strong>
+                    ${car.engine}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-spec">
+
+                <small>
+                    POWER
+                </small>
+
+                <strong>
+                    ${car.power}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-spec">
+
+                <small>
+                    TORQUE
+                </small>
+
+                <strong>
+                    ${car.torque}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-spec">
+
+                <small>
+                    TRANSMISSION
+                </small>
+
+                <strong>
+                    ${car.transmission}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-spec">
+
+                <small>
+                    DRIVETRAIN
+                </small>
+
+                <strong>
+                    ${car.drive}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-spec">
+
+                <small>
+                    BODY TYPE
+                </small>
+
+                <strong>
+                    ${car.body}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-spec">
+
+                <small>
+                    POWERTRAIN
+                </small>
+
+                <strong>
+                    ${car.fuel}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-spec">
+
+                <small>
+                    0-100 KM/H
+                </small>
+
+                <strong>
+                    ${car.acceleration}
+                </strong>
+
+            </div>
+
+        `;
+
+
+    document
+        .getElementById("modalUpdate")
+        .textContent =
+            "Harga/specification database diperbarui 18 Agustus 2026 • Harga dapat berubah.";
+
+
+    document
+        .getElementById("carModal")
+        .classList.add("show");
+
+}
+
+
+
+/* =========================================================
+   CLOSE MODAL
+========================================================= */
+
+function closeModal(){
+
+    document
+        .getElementById("carModal")
+        .classList.remove("show");
+
+}
+
+
+
+/* =========================================================
+   ESC CLOSE
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key==="Escape"){
+            closeModal();
+        }
+
+    }
+);
+
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+createBrandFilter();
+
+renderCars();
+
+
+document
+    .getElementById("carCount")
+    .textContent =
+        cars.length + "+";
+
+
+</script>
+
+</body>
+</html>
